@@ -13,6 +13,7 @@ routine, and small query helpers that the LangChain tools call.
 from __future__ import annotations
 
 from datetime import datetime, timezone
+from pathlib import Path
 
 from sqlalchemy import String, create_engine, select
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column
@@ -68,7 +69,13 @@ def _resolve_db_url(db_url: str | None) -> str:
 
 
 def get_engine(db_url: str | None = None):
-    return create_engine(_resolve_db_url(db_url), future=True)
+    url = _resolve_db_url(db_url)
+    # Ensure the sqlite parent directory exists (e.g. on a fresh clone or in CI).
+    if url.startswith("sqlite:///"):
+        db_path = url[len("sqlite:///"):]
+        if db_path and ":memory:" not in db_path:
+            Path(db_path).parent.mkdir(parents=True, exist_ok=True)
+    return create_engine(url, future=True)
 
 
 # ------------------------------------------------------------------- seeding
