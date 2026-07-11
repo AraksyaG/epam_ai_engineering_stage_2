@@ -30,3 +30,6 @@ evaluation/results/
 .idea/
 .vscode/
 .DS_Store
+
+# Poetry lock (resolve fresh in CI to avoid staleness)
+poetry.lock

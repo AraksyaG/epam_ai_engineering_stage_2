@@ -40,7 +40,7 @@ def main() -> None:
     show("2. ADMIN sees the pending queue  (GET /pending)", pending)
 
     # 3. The administrator replies in free text; the AdminAgent interprets it.
-    print(f"\n=== 3. ADMIN replies (free text) ===\n\"approve, looks fine\"")
+    print("\n=== 3. ADMIN replies (free text) ===\n\"approve, looks fine\"")
     resp = client.post(
         f"/reservations/{record['ref']}/decision",
         json={"reply": "approve, looks fine", "admin": "robert"},
