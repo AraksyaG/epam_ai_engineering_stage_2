@@ -2,7 +2,7 @@
 name = "parking-chatbot"
 version = "0.2.0"
 description = "Parking chatbot with human-in-the-loop admin approval (EPAM final project, stage 2)"
-authors = ["Araksya Gevorgyan <anthropic.user.1@octobi.ai>"]
+authors = ["Araksya Gevorgyan <araksyagevorgyan2005@gmail.com>"]
 readme = "README.md"
 packages = [{ include = "parking_chatbot", from = "src" }]
 
